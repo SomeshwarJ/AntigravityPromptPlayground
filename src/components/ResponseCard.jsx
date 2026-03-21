@@ -1,5 +1,5 @@
 import { MODELS } from '../data';
-import { Bot, Copy, ThumbsUp, ThumbsDown, MoreHorizontal, CheckCircle } from 'lucide-react';
+import { Bot, Copy, ThumbsUp, ThumbsDown, MoreHorizontal, CheckCircle, Clock } from 'lucide-react';
 import { useState } from 'react';
 
 function parseMarkdown(text) {
@@ -89,7 +89,7 @@ export default function ResponseCard({ modelId, response }) {
 
       {/* Response */}
       <div className="flex-1 overflow-y-auto px-3 py-3">
-        <div className="text-xs text-gray-300 space-y-0.5 leading-relaxed">
+        <div className="text-sm text-gray-300 space-y-0.5 leading-relaxed">
           {parseMarkdown(response)}
         </div>
       </div>
@@ -114,15 +114,21 @@ export default function ResponseCard({ modelId, response }) {
             <ThumbsDown className="w-3.5 h-3.5" />
           </button>
         </div>
-        <div
-          className="text-xxs px-2 py-0.5 rounded-full"
-          style={{
-            backgroundColor: `${model.color}15`,
-            color: model.color,
-            border: `1px solid ${model.color}40`,
-          }}
-        >
-          {Math.floor(Math.random() * 500 + 200)} tokens
+        <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1 text-xxs text-gray-400 font-mono">
+            <Clock className="w-3 h-3 opacity-70" />
+            {(Math.random() * 2 + 0.5).toFixed(2)}s
+          </div>
+          <div
+            className="text-xxs px-2 py-0.5 rounded-full"
+            style={{
+              backgroundColor: `${model.color}15`,
+              color: model.color,
+              border: `1px solid ${model.color}40`,
+            }}
+          >
+            {Math.floor(Math.random() * 500 + 200)} tokens
+          </div>
         </div>
       </div>
     </div>

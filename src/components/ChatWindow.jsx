@@ -401,8 +401,8 @@ export default function ChatWindow({
                       Model Responses
                     </span>
                   </div>
-                  {/* Carousel (constrained height to prevent infinite stretch) */}
-                  <div style={{ height: '400px' }} className="w-full flex bg-surface-800/30 rounded-xl border border-surface-600/50 overflow-hidden shadow-inner">
+                  {/* Carousel (dynamic height based on tallest response) */}
+                  <div className="w-full flex bg-surface-800/30 rounded-xl border border-surface-600/50 overflow-hidden shadow-inner min-h-[200px]">
                     <Carousel message={msg} selectedModelIds={selectedModelIds} />
                   </div>
                 </div>
