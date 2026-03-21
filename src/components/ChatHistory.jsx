@@ -161,23 +161,7 @@ export default function ChatHistory({
           )}
         </div>
 
-        {/* Archived Group (decorative) */}
-        <div>
-          <button
-            className="flex items-center gap-1 text-xxs text-gray-500 font-semibold uppercase tracking-widest px-1 py-1 w-full hover:text-gray-400 transition-colors"
-            onClick={() => setExpandedGroup((g) => (g === 'archived' ? '' : 'archived'))}
-          >
-            {expandedGroup === 'archived' ? (
-              <ChevronDown className="w-3 h-3" />
-            ) : (
-              <ChevronRight className="w-3 h-3" />
-            )}
-            Archived
-          </button>
-          {expandedGroup === 'archived' && (
-            <p className="text-xxs text-gray-600 px-4 py-2">No archived experiments</p>
-          )}
-        </div>
+
       </div>
 
       {/* Footer */}

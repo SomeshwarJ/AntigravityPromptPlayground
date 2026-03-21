@@ -42,6 +42,35 @@ export default function SidebarUpload({
 
   const [showFolderModal, setShowFolderModal] = useState(false);
   const [newFolderName, setNewFolderName] = useState('');
+  const [uploadTargetFolder, setUploadTargetFolder] = useState('Documents');
+
+  const handleFileUpload = (e) => {
+    const selectedFiles = Array.from(e.target.files);
+    if (!selectedFiles.length) return;
+
+    const newFiles = selectedFiles.map(f => {
+      let type = 'txt';
+      const name = f.name.toLowerCase();
+      if (name.endsWith('.pdf')) type = 'pdf';
+      else if (name.endsWith('.png') || name.endsWith('.jpg') || name.endsWith('.jpeg')) type = 'png';
+      else if (name.endsWith('.doc') || name.endsWith('.docx')) type = 'doc';
+
+      return {
+        id: Math.random().toString(36).substring(2, 9),
+        name: f.name,
+        type,
+        size: (f.size / 1024 < 1024) ? (f.size / 1024).toFixed(1) + ' KB' : (f.size / 1048576).toFixed(1) + ' MB',
+        folder: uploadTargetFolder || 'Documents'
+      };
+    });
+
+    setFiles(prev => [...prev, ...newFiles]);
+    if (uploadTargetFolder) {
+      setOpenFolders(prev => ({ ...prev, [uploadTargetFolder]: true }));
+    }
+    
+    if (fileInputRef.current) fileInputRef.current.value = '';
+  };
 
   const handleCreateFolderClick = () => {
     setNewFolderName('');
@@ -117,7 +146,10 @@ export default function SidebarUpload({
           onDragOver={handleDrag}
           onDragLeave={handleDragLeave}
           onDrop={handleDrop}
-          onClick={() => fileInputRef.current?.click()}
+          onClick={() => {
+            setUploadTargetFolder('Documents');
+            fileInputRef.current?.click();
+          }}
         >
           <input
             ref={fileInputRef}
@@ -125,6 +157,7 @@ export default function SidebarUpload({
             className="hidden"
             multiple
             accept=".png,.pdf,.txt,.doc,.docx"
+            onChange={handleFileUpload}
           />
           <div className="flex flex-col items-center gap-2">
             <div className="w-8 h-8 rounded-lg bg-accent/10 border border-accent/30 flex items-center justify-center">
@@ -160,7 +193,10 @@ export default function SidebarUpload({
         <div className="flex gap-2">
           <button
             className="btn-primary flex-1 justify-center text-xs py-1.5"
-            onClick={() => fileInputRef.current?.click()}
+            onClick={() => {
+              setUploadTargetFolder('Documents');
+              fileInputRef.current?.click();
+            }}
           >
             <UploadCloud className="w-3.5 h-3.5" />
             Upload Files
@@ -195,22 +231,35 @@ export default function SidebarUpload({
                     <FolderOpen className="w-3.5 h-3.5 text-yellow-500" />
                     {folderName}
                   </button>
-                  <button
-                    className="text-gray-500 hover:text-accent opacity-40 group-hover:opacity-100 transition-opacity flex items-center justify-center p-0.5"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      if (folderFiles.length > 0) {
-                        onToggleFolderSelection?.(folderFiles);
-                      }
-                    }}
-                    title="Select all files in folder"
-                  >
-                    {folderFiles.length > 0 && folderFiles.every(f => selectedFileIds.includes(f.id)) ? (
-                      <CheckSquare className="w-3.5 h-3.5 text-accent" />
-                    ) : (
-                      <Square className="w-3.5 h-3.5" />
-                    )}
-                  </button>
+                  <div className="flex items-center gap-0.5">
+                    <button
+                      className="text-gray-500 hover:text-accent opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center p-0.5"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setUploadTargetFolder(folderName);
+                        fileInputRef.current?.click();
+                      }}
+                      title="Upload to folder"
+                    >
+                      <Plus className="w-3.5 h-3.5" />
+                    </button>
+                    <button
+                      className="text-gray-500 hover:text-accent opacity-40 group-hover:opacity-100 transition-opacity flex items-center justify-center p-0.5"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        if (folderFiles.length > 0) {
+                          onToggleFolderSelection?.(folderFiles);
+                        }
+                      }}
+                      title="Select all files in folder"
+                    >
+                      {folderFiles.length > 0 && folderFiles.every(f => selectedFileIds.includes(f.id)) ? (
+                        <CheckSquare className="w-3.5 h-3.5 text-accent" />
+                      ) : (
+                        <Square className="w-3.5 h-3.5" />
+                      )}
+                    </button>
+                  </div>
                 </div>
 
                 {isFolderOpen && (

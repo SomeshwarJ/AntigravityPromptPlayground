@@ -363,28 +363,31 @@ export default function ChatWindow({
           <div className="flex-1 overflow-y-auto flex flex-col">
             {activeMessages.map((msg, index) => (
               <div key={msg.id} className="border-b border-surface-700 last:border-0 pb-8 pt-6 px-6 relative group animate-in fade-in slide-in-from-bottom-4 duration-300">
-                {/* System & Context configuration for this turn */}
-                <div className="mb-6 flex gap-4">
-                  <div className="w-8 h-8 rounded-full bg-surface-700 border border-surface-600 flex items-center justify-center flex-shrink-0 shadow-sm mt-1">
-                    <Settings2 className="w-4 h-4 text-gray-400" />
-                  </div>
-                  <div className="flex-1 bg-surface-800/80 rounded-xl rounded-tl-sm border border-surface-600 p-4 relative shadow-sm">
-                    <span className="absolute -top-2.5 left-4 bg-surface-900 border border-surface-600 rounded-md px-2 py-0.5 text-[10px] font-bold text-gray-400 uppercase tracking-widest shadow-sm">
-                      System Instructions
-                    </span>
-                    <p className="text-sm text-gray-300 leading-relaxed font-mono whitespace-pre-wrap mt-0.5">{msg.systemPrompt}</p>
-                  </div>
-                </div>
-
-                {/* User message */}
-                <div className="mb-8 flex gap-4 justify-end pl-12">
-                  <div className="flex-1 max-w-4xl">
-                    <div className="bg-accent/15 border border-accent/30 rounded-2xl rounded-tr-sm p-4 ml-auto text-sm text-white leading-relaxed shadow-sm whitespace-pre-wrap">
-                      {msg.userPrompt}
+                {/* Prompts Side by Side */}
+                <div className="mb-8 grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+                  {/* System & Context configuration for this turn */}
+                  <div className="flex gap-4">
+                    <div className="w-8 h-8 rounded-full bg-surface-700 border border-surface-600 flex items-center justify-center flex-shrink-0 shadow-sm mt-1">
+                      <Settings2 className="w-4 h-4 text-gray-400" />
+                    </div>
+                    <div className="flex-1 bg-surface-800/80 rounded-xl rounded-tl-sm border border-surface-600 p-4 relative shadow-sm min-w-0">
+                      <span className="absolute -top-2.5 left-4 bg-surface-900 border border-surface-600 rounded-md px-2 py-0.5 text-[10px] font-bold text-gray-400 uppercase tracking-widest shadow-sm">
+                        System Instructions
+                      </span>
+                      <p className="text-sm text-gray-300 leading-relaxed font-mono whitespace-pre-wrap mt-0.5">{msg.systemPrompt}</p>
                     </div>
                   </div>
-                  <div className="w-8 h-8 rounded-full bg-gradient-to-br from-violet-500 to-accent flex items-center justify-center text-xs font-bold text-white flex-shrink-0 shadow-md">
-                    U
+
+                  {/* User message */}
+                  <div className="flex gap-4 justify-end">
+                    <div className="flex-1 min-w-0">
+                      <div className="bg-accent/15 border border-accent/30 rounded-2xl rounded-tr-sm p-4 ml-auto text-sm text-white leading-relaxed shadow-sm whitespace-pre-wrap">
+                        {msg.userPrompt}
+                      </div>
+                    </div>
+                    <div className="w-8 h-8 rounded-full bg-gradient-to-br from-violet-500 to-accent flex items-center justify-center text-xs font-bold text-white flex-shrink-0 shadow-md mt-1">
+                      U
+                    </div>
                   </div>
                 </div>
 
