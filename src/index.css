@@ -1,0 +1,171 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    @apply bg-surface-900 text-gray-100 font-sans;
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  #root {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  ::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-surface-500 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-surface-400;
+  }
+}
+
+@layer components {
+  .sidebar-item {
+    @apply flex items-center gap-2 px-3 py-1.5 rounded-md text-sm text-gray-400 cursor-pointer transition-all duration-150;
+  }
+
+  .sidebar-item:hover {
+    @apply bg-surface-600 text-gray-200;
+  }
+
+  .sidebar-item.active {
+    @apply bg-surface-500 text-white;
+  }
+
+  .glass-card {
+    background: rgba(26, 30, 41, 0.8);
+    backdrop-filter: blur(12px);
+    @apply border border-surface-500 rounded-xl;
+  }
+
+  .input-field {
+    @apply w-full bg-surface-700 border border-surface-500 rounded-lg px-3 py-2 text-sm text-gray-200 placeholder-gray-600 outline-none transition-all duration-200;
+  }
+
+  .input-field:focus {
+    @apply border-accent ring-1 ring-accent/30;
+  }
+
+  .btn-primary {
+    @apply flex items-center gap-1.5 px-3 py-1.5 bg-accent hover:bg-accent-hover text-white text-sm font-medium rounded-lg transition-all duration-200 cursor-pointer select-none;
+  }
+
+  .btn-primary:hover {
+    box-shadow: 0 0 12px rgba(109, 107, 250, 0.4);
+  }
+
+  .btn-ghost {
+    @apply flex items-center gap-1.5 px-3 py-1.5 text-gray-400 hover:text-gray-200 text-sm font-medium rounded-lg transition-all duration-200 cursor-pointer select-none hover:bg-surface-600;
+  }
+
+  .response-card {
+    @apply flex-shrink-0 rounded-xl border border-surface-500 overflow-hidden flex flex-col;
+    background: linear-gradient(145deg, #1a1e29 0%, #141720 100%);
+    width: 340px;
+    min-width: 340px;
+  }
+
+  .model-badge {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold border;
+  }
+
+  .tab-item {
+    @apply flex items-center gap-2 px-4 py-2 text-sm border-r border-surface-600 cursor-pointer transition-all duration-150 select-none whitespace-nowrap;
+  }
+
+  .tab-item.active {
+    @apply bg-surface-800 text-white border-b-2 border-b-accent;
+  }
+
+  .tab-item:not(.active) {
+    @apply text-gray-500 hover:bg-surface-700 hover:text-gray-300;
+  }
+
+  .vscode-tree-item {
+    @apply flex items-center gap-1.5 px-2 py-1 text-sm text-gray-400 cursor-pointer rounded transition-all duration-100 select-none;
+  }
+
+  .vscode-tree-item:hover {
+    @apply bg-surface-600 text-gray-200;
+  }
+
+  .vscode-tree-item.active {
+    @apply bg-[#1e3a5f] text-white;
+  }
+
+  .slider-track {
+    @apply w-full h-1.5 rounded-full bg-surface-500 appearance-none cursor-pointer;
+    outline: none;
+  }
+
+  .slider-track::-webkit-slider-thumb {
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #6d6bfa;
+    cursor: pointer;
+    box-shadow: 0 0 6px rgba(109, 107, 250, 0.5);
+    transition: all 0.15s ease;
+  }
+
+  .slider-track::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+    box-shadow: 0 0 10px rgba(109, 107, 250, 0.7);
+  }
+
+  .drag-zone {
+    @apply relative border-2 border-dashed border-surface-400 rounded-xl p-4 text-center transition-all duration-200 cursor-pointer;
+  }
+
+  .drag-zone:hover {
+    @apply border-accent bg-accent/5;
+  }
+
+  .drag-zone.dragging {
+    @apply border-accent bg-accent/10;
+  }
+
+  .panel-header {
+    @apply flex items-center justify-between px-4 py-3 border-b border-surface-600;
+  }
+}
+
+@layer utilities {
+  .text-xxs {
+    font-size: 0.65rem;
+    line-height: 1rem;
+  }
+
+  .animate-pulse-slow {
+    animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  .gradient-text {
+    background: linear-gradient(135deg, #6d6bfa, #a78bfa, #60a5fa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
